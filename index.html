@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>阿雄掼蛋 · 职业交易员算法学院</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+    --gold: #FFD700;
+    --gold-light: #FFF5CC;
+    --red: #C62828;
+    --dark: #1A1A1A;
+    --gray: #2D2D2D;
+}
+* { box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+body { margin: 0; background: var(--dark); color: #fff; }
+
+/* Header */
+.header {
+    background: linear-gradient(160deg, #000, #4a0000);
+    padding: 30px 20px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+}
+.header h1 { margin: 0; font-size: 28px; color: var(--gold); text-shadow: 0 0 10px rgba(255,215,0,.5); }
+.header p { margin-top: 8px; color: #ffab91; font-size: 14px; }
+
+/* Container */
+.container { max-width: 420px; margin: auto; padding: 20px; }
+
+/* Card */
+.card {
+    background: var(--gray);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.4);
+    border: 1px solid #444;
+}
+
+/* Tool Section */
+input {
+    width: 100%; padding: 14px;
+    border-radius: 12px; border: 2px solid #555;
+    background: #111; color: #fff; text-align: center; font-size: 18px;
+}
+button {
+    width: 100%; padding: 14px; margin-top: 15px;
+    border: none; border-radius: 12px;
+    background: linear-gradient(135deg, var(--red), #b71c1c);
+    color: #fff; font-size: 18px; font-weight: bold; cursor: pointer;
+}
+.result {
+    display: none; margin-top: 15px; padding: 15px;
+    background: #1f1f1f; border-radius: 12px; border-left: 5px solid var(--gold);
+}
+.result .label { color: var(--gold); font-weight: bold; }
+
+/* Course Section */
+.course-card {
+    background: linear-gradient(145deg, #222, #000);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+.course-title { font-size: 20px; color: var(--gold); margin-bottom: 10px; }
+.course-desc { font-size: 14px; color: #ccc; margin-bottom: 15px; }
+.price { font-size: 32px; color: #fff; font-weight: bold; margin: 15px 0; }
+.price span { font-size: 14px; color: #aaa; text-decoration: line-through; }
+.btn-buy {
+    display: block; width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--gold), #ff9800);
+    color: #000; font-size: 18px; font-weight: bold;
+    border-radius: 12px; text-decoration: none;
+    box-shadow: 0 4px 15px rgba(255,215,0,.4);
+}
+.features { text-align: left; margin-top: 20px; }
+.features li { margin-bottom: 10px; color: #eee; }
+
+/* Footer */
+.footer {
+    text-align: center; padding: 20px;
+    font-size: 13px; color: #aaa;
+    border-top: 1px solid #333; margin-top: 20px;
+}
+.phone { color: var(--gold); font-weight: bold; font-size: 16px; }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>♠️ 阿雄掼蛋算法学院 ♥️</h1>
+    <p>职业交易员 · 高胜率残局模型 · 实战教学</p>
+</div>
+
+<div class="container">
+
+    <!-- 算法工具 -->
+    <div class="card">
+        <h3 style="color:var(--gold);margin-top:0;">🎯 残局出牌计算器</h3>
+        <input type="number" id="left" min="4" max="10" value="7" placeholder="输入对手剩余牌数 (4-10)">
+        <button onclick="calc()">🚀 获取高胜率建议</button>
+
+        <div class="result" id="result">
+            <div><span class="label">🎯 建议出牌张数：</span><span id="r_play"></span></div>
+            <div><span class="label">🃏 建议牌型：</span><span id="r_type"></span></div>
+            <div><span class="label">🧠 压制逻辑：</span><span id="r_logic"></span></div>
+        </div>
+    </div>
+
+    <!-- 课程入口 -->
+    <div class="course-card">
+        <div class="course-title">👑 职业交易员私教课</div>
+        <div class="course-desc">
+            从“算牌”到“算人”，掌握资金管理与心理博弈。<br>
+            告别瞎打，建立你的“常胜算法体系”。
+        </div>
+
+        <ul class="features">
+            <li>✅ 高胜率残局模型（本工具源码讲解）</li>
+            <li>✅ 资金管理与下注策略（交易员视角）</li>
+            <li>✅ 对手心理画像与陷阱设计</li>
+            <li>✅ 1对1 实战复盘指导</li>
+        </ul>
+
+        <div class="price">
+            ¥1980 <span>¥3980</span>
+        </div>
+
+        <a href="tel:13625016501" class="btn-buy">
+            📞 立即咨询报名（阿雄）
+        </a>
+    </div>
+
+    <!-- 联系方式 -->
+    <div class="footer">
+        更多掼蛋玩法 / 企业团建 / 高端局约战<br>
+        联系：<span class="phone">阿雄 13625016501</span>
+    </div>
+
+</div>
+
+<script>
+const MODEL = {
+    10: { suggest_play:2, play_type:"对子", logic:"10张防顺子，出对子逼拆。" },
+    9:  { suggest_play:1, play_type:"单张", logic:"9张不稳定，单张试探。" },
+    8:  { suggest_play:3, play_type:"三不带", logic:"8张防5+3，出三张强压。" },
+    7:  { suggest_play:3, play_type:"三带一", logic:"7张多钢板，测试牌力。" },
+    6:  { suggest_play:3, play_type:"三不带", logic:"6张防炸，绕开对子。" },
+    5:  { suggest_play:2, play_type:"对子", logic:"5张防同花顺，封单张。" },
+    4:  { suggest_play:0, play_type:"闭坑(Pass)", logic:"4张大概率炸弹，坚决不接。" }
+};
+
+function calc() {
+    const d = MODEL[document.getElementById("left").value];
+    if(!d){ alert("请输入4-10"); return; }
+    document.getElementById("r_play").innerText = d.suggest_play;
+    document.getElementById("r_type").innerText = d.play_type;
+    document.getElementById("r_logic").innerText = d.logic;
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
